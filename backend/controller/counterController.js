@@ -31,4 +31,4 @@ const getAllCounter = async (req,res) =>{
     }
 }
 
-module.exports = {getAllCounter};
+module.exports = { getAllCounter, getNextSequence };
