@@ -2,12 +2,17 @@ const Purchase = require('../model/Purchase');
 const Supplier = require('../model/Supplier');
 const Product = require('../model/Product');
 const User = require('../model/User');
+const { getNextSequence } = require('./counterController');
 // 3. Get all purchases
 const getAllPurchases = async (req, res) => {
   try {
 
     // 3. Find purchases
     const purchases = await Purchase.find()
+      .populate('user', 'username')
+      .populate('supplier', 'businessName name phone')
+      .populate('items.product', 'name code')
+      .sort({ createdAt: -1 });
       
     // 4. Send response
     res.status(200).json({
