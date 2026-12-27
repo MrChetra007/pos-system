@@ -42,6 +42,10 @@ app.use('/api/reports',reportRoute);
 //serve static files from public folder
 app.use('/public', express.static('public'));
 
+app.get('/health', (req, res) => {
+  res.send('Healthy');
+});
+
 app.get('/', (req, res) => {
   res.send('Welcome to the API');
 });
