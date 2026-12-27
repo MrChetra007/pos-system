@@ -54,6 +54,13 @@ const updateSupplier = async (req, res) => {
       runValidators: true,
     });
 
+    if (!supplier) {
+      return res.status(404).json({
+        status: "fail",
+        message: "Supplier not found",
+      });
+    }
+
     return res.status(200).json({
       status: "success",
       data: { supplier },
@@ -73,14 +80,14 @@ const deleteSupplier = async (req, res) => {
     if(!supplier){
         return res.status(404).json({
         status: "fail",
-        message: "customer not found",
+        message: "Supplier not found",
       });
     }
 
     return res.status(200).json({
       status: "success",
       data: {
-        message: "Customer deleted successfully",
+        message: "Supplier deleted successfully",
       },
     });
   } catch (err) {

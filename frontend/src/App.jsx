@@ -9,6 +9,9 @@ import AdminLayout from "./components/Layout/AdminLayout.jsx";
 import CategoryIndex from "./pages/categories/CategoriesIndex";
 import ProductIndex from "./pages/products/ProductIndex.jsx";
 import SaleIndex from "./pages/sales/SaleIndex.jsx";
+import SaleCreate from "./pages/sales/SaleCreate.jsx";
+import SaleDetails from "./pages/sales/SaleDetails.jsx";
+import SupplierIndex from "./pages/suppliers/SupplierIndex.jsx";
 function App() {
   return ( 
     <AuthProvider>
@@ -24,6 +27,11 @@ function App() {
                 <Route path="categories" element={<CategoryIndex />} />
                 <Route path="products" element={<ProductIndex />} />
                 <Route path="sales" element={<SaleIndex />} />
+                <Route path="sales/new" element={<SaleCreate />} />
+                <Route path="sales/:saleId" element={<SaleDetails />} />
+                <Route element={<ProtectedRoute role="admin" />}>
+                  <Route path="suppliers" element={<SupplierIndex />} />
+                </Route>
                 
               </Route>
             </Route>
